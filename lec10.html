@@ -21,7 +21,27 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -205,8 +225,20 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#データを確かめる" id="toc-データを確かめる" class="nav-link active" data-scroll-target="#データを確かめる"><span class="header-section-number">10.1</span> データを確かめる</a></li>
+  <li><a href="#練習記事の主張を確かめる" id="toc-練習記事の主張を確かめる" class="nav-link" data-scroll-target="#練習記事の主張を確かめる"><span class="header-section-number">10.2</span> 練習：記事の主張を確かめる</a></li>
+  <li><a href="#自由記述を考察のヒントにする" id="toc-自由記述を考察のヒントにする" class="nav-link" data-scroll-target="#自由記述を考察のヒントにする"><span class="header-section-number">10.3</span> 自由記述を考察のヒントにする</a></li>
+  <li><a href="#結果は数字と人数で書く" id="toc-結果は数字と人数で書く" class="nav-link" data-scroll-target="#結果は数字と人数で書く"><span class="header-section-number">10.4</span> 結果は「数字」と「人数」で書く</a></li>
+  <li><a href="#採点基準各分析3点-5-15点" id="toc-採点基準各分析3点-5-15点" class="nav-link" data-scroll-target="#採点基準各分析3点-5-15点"><span class="header-section-number">10.5</span> 採点基準（各分析3点 × 5 ＝ 15点）</a></li>
+  <li><a href="#課題_10に取り組もう" id="toc-課題_10に取り組もう" class="nav-link" data-scroll-target="#課題_10に取り組もう"><span class="header-section-number">10.6</span> 課題_10に取り組もう</a></li>
+  <li><a href="#振り返り" id="toc-振り返り" class="nav-link" data-scroll-target="#振り返り"><span class="header-section-number">10.7</span> 振り返り</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -230,8 +262,470 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<p>学報の記事を、データで確かめる</p>
+<div style="margin-top: 2.0em;">
+
+</div>
+<div class="my-note callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>今日の問い
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>「恋人がいる学生のほうが、幸福度が高い」は本当でしょうか？</strong></p>
+</div>
+</div>
+<!--
+教員用：今日の流れ（105分）
+| 時間 | 内容 |
+|:---:|:---|
+| 10分 | 導入：学報の記事を紹介し、データを配る。総合演習1から厳しくなる点を確認 |
+| 25分 | 練習：記事の主張を確かめる（恋人×幸福度の平均と人数 → 性別で層別） |
+| 10分 | 解説：0/1の列、空欄の設問、結果の書き方、採点基準 |
+| 55分 | 演習：課題_10（Excelで分析 → Wordにまとめる） |
+|  5分 | 振り返り |
+-->
+<div style="margin-top: 2.0em;">
+
+</div>
+<p>拓殖大学の学報『TACT』2025年秋号に、「拓大生のイマドキ恋愛事情！」という記事が載りました <span class="citation" data-cites="takudai2025tact">(<a href="references.html#ref-takudai2025tact" role="doc-biblioref">拓殖大学 2025</a>)</span>。Takudai Portalで行ったアンケートの結果をまとめたものです。</p>
+<p>記事には、次のような解説があります。</p>
+<blockquote class="blockquote">
+<p>恋人がいる学生の方が、幸福度の平均値も高くなる傾向があると推察されます。</p>
+</blockquote>
+<p>ただし、記事には、その平均値は載っていません。今日は、このアンケートの<span class="marker">回答データ</span>を使って、記事の主張を自分で確かめ、さらに自分の問いを立てて分析します。</p>
+<!-- 教員メモ：学報の該当ページ（pp.4–5）を画面に映すか、PDFをBlackboardに置く。データは広報室から提供を受けたもの。 -->
+<section id="データを確かめる" class="level2" data-number="10.1">
+<h2 data-number="10.1" class="anchored" data-anchor-id="データを確かめる"><span class="header-section-number">10.1</span> データを確かめる</h2>
+<p>Blackboardから <strong>課題_10_データ.xlsx</strong> をダウンロードし、<strong>課題_10_氏名.xlsx</strong> という名前で保存します。集計やグラフは、「データ」シートとは別のシートに作ります。</p>
+<ul>
+<li>回答者は<span class="marker">82人</span>です（2025年7月31日〜9月14日）。1行＝1人、1列＝1つの設問です。</li>
+<li>選択肢や数値の設問のほかに、自由記述の設問（胸キュンエピソードなど）もあります。</li>
+<li>各変数の設問文は、シート「変数一覧」で確かめられます。</li>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>変数の一覧（クリックで開く）
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 22%">
+<col style="width: 63%">
+<col style="width: 15%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">変数名</th>
+<th style="text-align: left;">設問</th>
+<th style="text-align: left;">答えの形</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">所属</td>
+<td style="text-align: left;">所属</td>
+<td style="text-align: left;">選択肢</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">性別</td>
+<td style="text-align: left;">性別</td>
+<td style="text-align: left;">選択肢</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">好きな人</td>
+<td style="text-align: left;">今、好きな人はいる？</td>
+<td style="text-align: left;">選択肢</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">恋人</td>
+<td style="text-align: left;">今、恋人はいる？（いる／過去にいた／一度もいない）</td>
+<td style="text-align: left;">選択肢</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">恋人が欲しい</td>
+<td style="text-align: left;">恋人は欲しいと思う？ ※恋人が一度もいない人だけが回答</td>
+<td style="text-align: left;">選択肢</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">いらない理由</td>
+<td style="text-align: left;">恋人がいらないと思う理由は？ ※恋人は欲しくない人だけが回答</td>
+<td style="text-align: left;">複数選択</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">出会い</td>
+<td style="text-align: left;">恋人との出会いのきっかけは？</td>
+<td style="text-align: left;">自由記述</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">関係満足</td>
+<td style="text-align: left;">恋人との関係に満足してる（してた）？ ※恋人がいる・いた人だけが回答</td>
+<td style="text-align: left;">選択肢</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">恋愛の優先順位</td>
+<td style="text-align: left;">友人・家族・学業・趣味・推し活などと比べて、恋愛の優先順位は？</td>
+<td style="text-align: left;">選択肢</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">恋人で充実</td>
+<td style="text-align: left;">恋人がいた方が大学生活は充実すると思う？</td>
+<td style="text-align: left;">選択肢</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">恋人条件</td>
+<td style="text-align: left;">恋人に求める条件は？</td>
+<td style="text-align: left;">複数選択</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">結婚を意識</td>
+<td style="text-align: left;">恋愛する上で、結婚は意識する？</td>
+<td style="text-align: left;">選択肢</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">結婚したい</td>
+<td style="text-align: left;">将来、結婚したい？</td>
+<td style="text-align: left;">選択肢</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">結婚条件</td>
+<td style="text-align: left;">結婚相手に求める条件は？</td>
+<td style="text-align: left;">複数選択</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">アプリ利用</td>
+<td style="text-align: left;">マッチングアプリを使ったことがある？</td>
+<td style="text-align: left;">選択肢</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">アプリから交際</td>
+<td style="text-align: left;">マッチングアプリから交際に発展した？ ※使ったことがある人だけが回答</td>
+<td style="text-align: left;">選択肢</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">胸キュン／おもしろエピソード／恋愛ソング／デート先／仲直り／よかった瞬間</td>
+<td style="text-align: left;">好きな人との「胸キュン」エピソード、恋愛でのおもしろエピソード、おすすめの恋愛ソング、思い出の場所・おすすめのデート先、ケンカしたときの仲直りの仕方、恋愛してよかったと思う瞬間</td>
+<td style="text-align: left;">自由記述</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">大学生活満足</td>
+<td style="text-align: left;">今の大学生活に満足してる？（1〜10）</td>
+<td style="text-align: left;">数値</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">幸福度</td>
+<td style="text-align: left;">全体として、今どの程度幸福だと感じてる？（1〜10）</td>
+<td style="text-align: left;">数値</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">恋人条件_性格 など8列（右端）</td>
+<td style="text-align: left;">恋人に求める条件で、その条件を選んだか（1＝選んだ、0＝選ばない）</td>
+<td style="text-align: left;">0/1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">結婚条件_性格 など8列（右端）</td>
+<td style="text-align: left;">結婚相手に求める条件で、その条件を選んだか</td>
+<td style="text-align: left;">0/1</td>
+</tr>
+</tbody>
+</table>
+<p>条件は、性格・価値観・ルックス・金銭感覚・おもしろさ・連絡頻度・学歴・その他の8つです。複数選択の列は「;」で区切られています。集計には、右端の0/1の列を使うと便利です。</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>データを見るときの注意
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>一部の人だけが答えた設問</strong>：「恋人が欲しい」「関係満足」「アプリから交際」は、前の設問の答えによって回答する人が限られます。空欄は「答えていない」のではなく「聞かれていない」人です。<span class="marker">何人分のデータか</span>を必ず確かめましょう。</li>
+<li><strong>0/1の列</strong>：「恋人条件_ルックス」の<span class="marker">平均は、ルックスを選んだ人の割合</span>になります（例：平均0.63 → 63%）。ピボットテーブルで、グループごとに「平均」をとれば、グループごとの割合を比べられます。</li>
+<li><strong>少ないグループ</strong>：性別の「その他」は2人、研究科（大学院）は合わせて3人です。比べるときは、人数に注意しましょう。</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="練習記事の主張を確かめる" class="level2" data-number="10.2">
+<h2 data-number="10.2" class="anchored" data-anchor-id="練習記事の主張を確かめる"><span class="header-section-number">10.2</span> 練習：記事の主張を確かめる</h2>
+<p>講義の説明を聞きながら、分析ファイルで確かめましょう。</p>
+<div class="mondai callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Warning
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>ピボットテーブルを作り、行に「恋人」、値に「幸福度」の<span class="marker">平均</span>と<span class="marker">個数</span>を入れましょう。「恋人がいる学生のほうが、幸福度が高い」と言えるでしょうか。結果を、数字と人数を使って書いてみましょう。</p>
+</div>
+</div>
+<div class="kotae callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>解答
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>幸福度の平均は、恋人が「いる」人（30人）で8.3、「過去にいた」人（29人）で6.4、「一度もいない」人（23人）で6.3だった。恋人がいる人のほうが、平均で約2ポイント高い。</p>
+<p>「合計」で比べると、人数の多いグループほど大きくなるので、比べることができません。値フィールドの設定が「平均」になっているか、確かめましょう。</p>
+</div>
+</div>
+</div>
+<div class="mondai callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Warning
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>上のピボットテーブルの「列」に「性別」を入れて、<span class="marker">性別ごとに</span>比べ直しましょう（層別）。男性と女性で、恋人の有無による幸福度の差は同じでしょうか。</p>
+</div>
+</div>
+<div class="kotae callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>解答
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 35%">
+<col style="width: 35%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">恋人</th>
+<th style="text-align: center;">男性</th>
+<th style="text-align: center;">女性</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">いる</td>
+<td style="text-align: center;">8.8（10人）</td>
+<td style="text-align: center;">8.1（20人）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">過去にいた</td>
+<td style="text-align: center;">5.9（17人）</td>
+<td style="text-align: center;">7.3（10人）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">一度もいない</td>
+<td style="text-align: center;">6.2（18人）</td>
+<td style="text-align: center;">6.8（5人）</td>
+</tr>
+</tbody>
+</table>
+<p>男性では、恋人が「いる」人（10人）と「一度もいない」人（18人）の差が2.6ポイントあるが、女性では「いる」人（20人）と「一度もいない」人（5人）の差は1.3ポイントだった。恋人の有無による差は、男性のほうが大きい。ただし、女性の「一度もいない」は5人と少ない。「その他」の2人は、人数が少ないので除いた。</p>
+</div>
+</div>
+</div>
+<!-- 教員メモ：考察の例として、「幸福だから恋人ができる」という逆向きの可能性、記事の注記「本調査は拓殖大学の学生の一部を対象に実施したもの」（自分から回答した82人で、全学生を代表するとは限らない）にふれる。 -->
+<div class="my-note callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>このデータで言えないこと
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>恋人がいると幸福度が<span class="marker">上がる</span>（原因と結果）とは言えません。幸福な人ほど恋人ができやすい、という逆向きの関係もありえます。</li>
+<li>回答したのは、Takudai Portalで<span class="marker">自分から答えた82人</span>です。拓大生全体の傾向とは限りません。</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="自由記述を考察のヒントにする" class="level2" data-number="10.3">
+<h2 data-number="10.3" class="anchored" data-anchor-id="自由記述を考察のヒントにする"><span class="header-section-number">10.3</span> 自由記述を考察のヒントにする</h2>
+<p>自由記述は、空欄が多く、答え方も人によってばらばらです。自由記述だけを集計して結論を出すのは難しいですが、<span class="marker">数字の分析で分かったことの「理由」を考えるヒント</span>になります。</p>
+<p>たとえば、「関係満足」で「していない」と答えた人（8人）は、全員が恋人が「過去にいた」人で、幸福度の平均は6.3でした。この8人の「仲直り」の答えを見ると、「ない、ケンカした後別れだ」と書いた人がいました（1人）。</p>
+<div class="callout callout-style-default callout-caution callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>自由記述を使うときの注意
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>まず表やグラフ（クロス集計、帯グラフ、平均の比較など）で<span class="marker">数字の結果</span>を出し、自由記述は<span class="marker">考察</span>で使います。</li>
+<li>自由記述は、<span class="marker">1人か2人の事例</span>です。「〜という人もいた（1人）」のように書き、全体の傾向のようには書きません。</li>
+<li>引用するときは、答えをそのまま「 」に入れます。</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="結果は数字と人数で書く" class="level2" data-number="10.4">
+<h2 data-number="10.4" class="anchored" data-anchor-id="結果は数字と人数で書く"><span class="header-section-number">10.4</span> 結果は「数字」と「人数」で書く</h2>
+<p>総合演習1では甘めに採点しましたが、<span class="marker">今回から、数字や人数がない結果は0点</span>にします。結果には、表やグラフから読み取った<span class="marker">2つの変数の関係</span>を、数字と人数で書きます。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 75%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">例</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">✕ 数字がない</td>
+<td style="text-align: left;">恋人がいる人のほうが、幸福度が高い。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">✕ 人数がない</td>
+<td style="text-align: left;">幸福度の平均は、恋人がいる人で8.3、一度もいない人で6.3だった。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">✕ 関係を書いていない</td>
+<td style="text-align: left;">恋人がいる人は30人、一度もいない人は23人だった。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">○</td>
+<td style="text-align: left;">幸福度の平均は、恋人がいる人（30人）で8.3、一度もいない人（23人）で6.3で、恋人がいる人のほうが2ポイント高かった。</td>
+</tr>
+</tbody>
+</table>
+<div style="margin-top: 2.0em;">
+
+</div>
+<p>選択肢どうしなら「女性35人中20人（57%）」、数値どうしなら「82人で r＝0.39」のように書きます。</p>
+</section>
+<section id="採点基準各分析3点-5-15点" class="level2" data-number="10.5">
+<h2 data-number="10.5" class="anchored" data-anchor-id="採点基準各分析3点-5-15点"><span class="header-section-number">10.5</span> 採点基準（各分析3点 × 5 ＝ 15点）</h2>
+<p>レポートは、総合演習1と同じ形です。5つの分析を、自分の問いを中心につなげ、少なくとも1つは層別を行います。</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>採点基準（総合演習2）
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 80%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">観点</th>
+<th style="text-align: left;">1点の条件</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">表・グラフ</td>
+<td style="text-align: left;">問いに合った表やグラフになっている（クロス集計、平均の比較、散布図など）。人数の違うグループを合計で比べたものは0点</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">結果</td>
+<td style="text-align: left;">2つの変数の関係を、表やグラフの数字（割合・平均・相関係数など）と人数を使って正しく書いている。数字や人数がないもの、合計で比べた表から読み取ったものは0点</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">考察</td>
+<td style="text-align: left;">予想との比較、第3の要因、このデータから言えないこと、のいずれかについて考えている</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>5つの分析のどれにも層別がない場合は、全体から−1点です。</li>
+<li>練習で扱った「恋人 × 幸福度」と、その性別での層別は、分析の数に入りません。</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="課題_10に取り組もう" class="level2" data-number="10.6">
+<h2 data-number="10.6" class="anchored" data-anchor-id="課題_10に取り組もう"><span class="header-section-number">10.6</span> 課題_10に取り組もう</h2>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>課題_10の進め方
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>課題_10_氏名.xlsx</strong> で、集計やグラフを作ります。</li>
+<li><strong>課題_10_レポート.docx</strong> に、自分の問い・予想・5つの分析・まとめを書き、ファイル名を <strong>課題_10_氏名.docx</strong> に変えて保存します。</li>
+<li><span class="marker">WordのレポートとExcelの分析ファイルの2つ</span>を、Blackboardに提出します。</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="振り返り" class="level2" data-number="10.7">
+<h2 data-number="10.7" class="anchored" data-anchor-id="振り返り"><span class="header-section-number">10.7</span> 振り返り</h2>
+<div class="my-note callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>今日のまとめ
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>記事やニュースの主張は、データで確かめられる。平均には、必ず人数を添える。</li>
+<li>一部の人だけが答えた設問は、何人分のデータかを確かめる。0/1の列の平均は割合になる。</li>
+<li>層別すると、全体では見えなかった違いが分かることがある。</li>
+</ul>
+</div>
+</div>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+<div id="ref-takudai2025tact" class="csl-entry" role="listitem">
+拓殖大学. 2025. <span>“拓大生のイマドキ恋愛事情！.”</span>
+</div>
+</div>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
