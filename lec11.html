@@ -21,7 +21,27 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -205,8 +225,21 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#データを確かめる" id="toc-データを確かめる" class="nav-link active" data-scroll-target="#データを確かめる"><span class="header-section-number">11.1</span> データを確かめる</a></li>
+  <li><a href="#分析13全員が行う分析" id="toc-分析13全員が行う分析" class="nav-link" data-scroll-target="#分析13全員が行う分析"><span class="header-section-number">11.2</span> 分析1〜3：全員が行う分析</a></li>
+  <li><a href="#分析45自分で考える分析" id="toc-分析45自分で考える分析" class="nav-link" data-scroll-target="#分析45自分で考える分析"><span class="header-section-number">11.3</span> 分析4・5：自分で考える分析</a></li>
+  <li><a href="#食堂への提案" id="toc-食堂への提案" class="nav-link" data-scroll-target="#食堂への提案"><span class="header-section-number">11.4</span> 食堂への提案</a></li>
+  <li><a href="#結果は数字と日数で書く" id="toc-結果は数字と日数で書く" class="nav-link" data-scroll-target="#結果は数字と日数で書く"><span class="header-section-number">11.5</span> 結果は「数字」と「日数」で書く</a></li>
+  <li><a href="#採点基準各分析3点-5-15点" id="toc-採点基準各分析3点-5-15点" class="nav-link" data-scroll-target="#採点基準各分析3点-5-15点"><span class="header-section-number">11.6</span> 採点基準（各分析3点 × 5 ＝ 15点）</a></li>
+  <li><a href="#課題_11に取り組もう" id="toc-課題_11に取り組もう" class="nav-link" data-scroll-target="#課題_11に取り組もう"><span class="header-section-number">11.7</span> 課題_11に取り組もう</a></li>
+  <li><a href="#振り返り" id="toc-振り返り" class="nav-link" data-scroll-target="#振り返り"><span class="header-section-number">11.8</span> 振り返り</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -230,8 +263,406 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<p>学食のデータから、食堂に提案する</p>
+<div style="margin-top: 2.0em;">
+
+</div>
+<div class="my-note callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>今日のお題
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>学食のデータを分析して、<span class="marker">食堂に提案</span>しよう。</strong></p>
+</div>
+</div>
+<!--
+教員用：今日の流れ（105分）
+| 時間 | 内容 |
+|:---:|:---|
+| 10分 | 導入：半額のイベントを紹介し、データを配る。「1行＝1日」を確認 |
+| 10分 | 解説：提示する3つの分析、日数を添える、合計で比べない、採点基準 |
+| 80分 | 演習：課題_11（Excelで分析 → Wordにまとめる） |
+|  5分 | 振り返り |
+-->
+<div style="margin-top: 2.0em;">
+
+</div>
+<p>拓殖大学では、学生食堂のメニューが<span class="marker">半額</span>になる週があります。学生健康保険互助組合による「食育キャンペーン」<span class="citation" data-cites="takudai2024shokuiku">(<a href="references.html#ref-takudai2024shokuiku" role="doc-biblioref">拓殖大学 2024</a>)</span>や、大学による「物価高に対する食の支援事業」<span class="citation" data-cites="takudai2025bukka">(<a href="references.html#ref-takudai2025bukka" role="doc-biblioref">拓殖大学 2025</a>)</span>です。</p>
+<p>今日は、文京キャンパスの学生食堂の<span class="marker">日ごとのデータ</span>を分析し、「いつ混むのか」「半額で何が変わるのか」を確かめて、<span class="marker">食堂に役立つ提案</span>をまとめます。</p>
+<!-- 教員メモ：データは食堂から提供を受けた出数表（2024年4月〜2026年11月）。2026年12月7日〜10日のキャンペーンはデータに入っていない。 -->
+<section id="データを確かめる" class="level2" data-number="11.1">
+<h2 data-number="11.1" class="anchored" data-anchor-id="データを確かめる"><span class="header-section-number">11.1</span> データを確かめる</h2>
+<p>Blackboardから <strong>課題_11_データ.xlsx</strong> をダウンロードし、<strong>課題_11_氏名.xlsx</strong> という名前で保存します。集計やグラフは、「データ」シートとは別のシートに作ります。</p>
+<ul>
+<li>2024年4月〜2026年11月の、食堂が営業した<span class="marker">453日分</span>のデータです。</li>
+<li>これまでのアンケートと違い、<span class="marker">1行＝1人ではなく、1行＝1日</span>です。</li>
+<li>「客数」はその日のお客さんの数、メニューの列はその日に出た数（出数）です。</li>
+<li>「学生の支払額」は、その日の出数に価格をかけて合計した金額です。</li>
+<li>「時期」の列は、大学の学年暦をもとに付けました（授業期間、試験期間など）。</li>
+<li>各列の内容はシート「変数一覧」、価格はシート「価格一覧」、割引イベントの期間はシート「イベント一覧」で確かめられます。</li>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>変数の一覧（クリックで開く）
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 35%">
+<col style="width: 65%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">変数名</th>
+<th style="text-align: left;">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">日付・年度・月・曜日</td>
+<td style="text-align: left;">営業した日。年度は4月〜翌年3月（2025年1月は2024年度）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">天気</td>
+<td style="text-align: left;">晴・曇・雨</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">時期</td>
+<td style="text-align: left;">授業開始前（オリエンテーション期間など）／授業期間／補講期間／最終授業週（授業中試験。各学期の最後の週）／定期試験・休み／行事（オープンキャンパス・オレンジフェスタ・紅陵祭）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">イベント</td>
+<td style="text-align: left;">なし／食育キャンペーン／物価高支援＋食育</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">客数</td>
+<td style="text-align: left;">その日の客数（メイン料理の出数の合計）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">学生の支払額</td>
+<td style="text-align: left;">その日に客が支払った金額の合計（円）。イベントの日は、メイン料理を半額として計算</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">定食・アラカルト・カレー・日替りカレー・パスタ・中華麺・日替りうどん・日替りそば・その他メイン</td>
+<td style="text-align: left;">メイン料理の出数</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">小鉢80・小鉢130・サラダ・ご飯・汁物・ご飯大・麺大</td>
+<td style="text-align: left;">サイドメニューの出数</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">備考</td>
+<td style="text-align: left;">行事の名前（オープンキャンパス、オレンジフェスタ、紅陵祭）や、授業を行った祝日</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="my-note callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>割引イベント（文京キャンパス）
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 53%">
+<col style="width: 35%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">年度</th>
+<th style="text-align: left;">イベント</th>
+<th style="text-align: left;">期間</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">2024</td>
+<td style="text-align: left;">食育キャンペーン（5割引）</td>
+<td style="text-align: left;">2024年12月9日〜13日</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2024</td>
+<td style="text-align: left;">食育キャンペーン 第2弾（5割引）</td>
+<td style="text-align: left;">2025年1月14日〜20日</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">2025</td>
+<td style="text-align: left;">物価高支援（食堂メニュー半額）＋食育キャンペーン</td>
+<td style="text-align: left;">2025年12月8日〜12日</td>
+</tr>
+</tbody>
+</table>
+<p>割引の対象は、定食・丼・カレー・麺などのメイン料理で、小鉢などのサイドメニューは対象外です。</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>データを見るときの注意
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>日数がちがう</strong>：グループによって日数がちがいます（例：イベントのない日は438日、ある日は15日）。<span class="marker">合計ではなく平均</span>で比べ、<span class="marker">何日分か</span>を必ず添えましょう。</li>
+<li><strong>時期</strong>：授業開始前・補講期間・定期試験の時期は、客数がとても少なくなります。オープンキャンパス（高校生向け）やオレンジフェスタ（近所の親子向けのこども祭）の日は、土日・祝日でも客数がとても多くなります。紅陵祭（学園祭）の日は、定食がなく、客数は少なめです。</li>
+<li><strong>学生の支払額は推定</strong>：価格は<span class="marker">2026年12月のメニュー表の価格で固定</span>して計算しました。実際の価格は年度によって違います。また、客は全員が学生で、イベントの日は全員がメイン料理を半額で買ったと仮定しています。</li>
+<li><strong>空欄</strong>：その日にそのメニューを出していないことを表します。パスタと中華麺は、日によってどちらか一方のことが多いです。</li>
+<li><strong>ない月</strong>：8月・2月・3月は休みでデータがありません。2026年度は11月までです。</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="分析13全員が行う分析" class="level2" data-number="11.2">
+<h2 data-number="11.2" class="anchored" data-anchor-id="分析13全員が行う分析"><span class="header-section-number">11.2</span> 分析1〜3：全員が行う分析</h2>
+<p>5つの分析のうち、最初の3つは全員が同じ分析を行います。ピボットテーブルの設定は次のとおりです。値はどれも<span class="marker">「平均」と「個数」（日数）</span>の両方を入れましょう。</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>分析1：いつ混むのか（時期 × 客数）
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>行：時期　値：客数の平均、客数の個数</li>
+<li>時期によって、1日あたりの客数はどれくらい違うでしょうか。</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>分析2：半額で、客は何倍になるか（イベント × 客数、時期で層別）
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>行：時期　列：イベント　値：客数の平均、客数の個数</li>
+<li>同じ時期どうしで比べると、イベントの日の客数は、ない日の何倍でしょうか。時期で分けずに比べたとき（行に何も入れない）とも比べてみましょう。</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>分析3：半額で、学生の支払額はどうなるか（イベント × 学生の支払額）
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>行：時期　列：イベント　値：学生の支払額の平均、学生の支払額の個数</li>
+<li>客数が増えたとき、1日あたりの支払額は増えたでしょうか、減ったでしょうか。分析2の結果と合わせて考えましょう。</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>値をもう1つ足すときのコツ
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>ピボットテーブルの「値」に同じ列を2回入れると、「平均」と「個数」を並べられます。2つ目の「値フィールドの設定」で「個数」を選びます。</p>
+</div>
+</div>
+<!-- 教員メモ：模範解答は 総合演習3/課題_11_模範解答.docx。分析2は 授業期間 387.6（332日）→ 538.4（5日）・533.2（5日）で約1.4倍、最終授業週 439.4（21日）→ 569.8（5日）で約1.3倍、全体では約1.6倍。分析3は 授業期間 206,314円（332日）→ 149,255円・149,224円で約0.72倍。1人あたりは約532円 → 約280円。 -->
+</section>
+<section id="分析45自分で考える分析" class="level2" data-number="11.3">
+<h2 data-number="11.3" class="anchored" data-anchor-id="分析45自分で考える分析"><span class="header-section-number">11.3</span> 分析4・5：自分で考える分析</h2>
+<p>残りの2つは、自由に分析します。分析1〜3と違う分析にしましょう。たとえば、次のような問いが考えられます。</p>
+<ul>
+<li><strong>曜日</strong>：何曜日に客が多いか、少ないか。</li>
+<li><strong>天気</strong>：雨の日は、客数や、よく出るメニューが変わるか。</li>
+<li><strong>メニュー</strong>：半額の週に、どのメニューがよく出たか。サイドメニュー（小鉢・ご飯大など）はどうか。</li>
+<li><strong>年度・月</strong>：年度や月によって、客数や支払額は違うか（同じ月どうしで比べる）。</li>
+<li><strong>メニューどうし</strong>：あるメニューが多い日に、別のメニューも多いか（散布図・相関係数）。</li>
+</ul>
+<div class="callout callout-style-default callout-caution callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>メニューの「割合」を比べるとき
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>客数の多い日は、どのメニューも出数が増えます。「定食がよく出た」と言うには、<span class="marker">客数に対する割合</span>（定食の出数 ÷ 客数）で比べると分かりやすくなります。データの右に「定食の割合」の列を作り、ピボットテーブルで平均をとりましょう。</p>
+</div>
+</div>
+</section>
+<section id="食堂への提案" class="level2" data-number="11.4">
+<h2 data-number="11.4" class="anchored" data-anchor-id="食堂への提案"><span class="header-section-number">11.4</span> 食堂への提案</h2>
+<p>レポートの最後に、5つの分析をもとに、<span class="marker">食堂への提案</span>を書きます。</p>
+<ul>
+<li>提案には、<span class="marker">根拠になった分析の番号と数字</span>を書きます（例：「分析4より、金曜日の客数は…」）。</li>
+<li>このデータで分かるのは、日ごとの客数・出数・支払額（推定）だけです。食堂の利益、誰が来たか、どんな味が好まれたかなどは分かりません。データから言えることと、自分の考え（推測）を分けて書きましょう。</li>
+</ul>
+</section>
+<section id="結果は数字と日数で書く" class="level2" data-number="11.5">
+<h2 data-number="11.5" class="anchored" data-anchor-id="結果は数字と日数で書く"><span class="header-section-number">11.5</span> 結果は「数字」と「日数」で書く</h2>
+<p>今回のデータは1行＝1日なので、「人数」の代わりに<span class="marker">何日分のデータか（日数）</span>を書きます。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 75%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">例</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">✕ 数字がない</td>
+<td style="text-align: left;">金曜日は、ほかの曜日より客が少ない。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">✕ 日数がない</td>
+<td style="text-align: left;">客数の平均は、金曜日が246人、月曜日が379人だった。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">✕ 合計で比べた</td>
+<td style="text-align: left;">客数の合計は、イベントのない日が153,590人で、イベントの日より多い。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">○</td>
+<td style="text-align: left;">客数の平均は、金曜日（91日）が246人、月曜日（83日）が379人で、金曜日は月曜日の約3分の2だった。</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="採点基準各分析3点-5-15点" class="level2" data-number="11.6">
+<h2 data-number="11.6" class="anchored" data-anchor-id="採点基準各分析3点-5-15点"><span class="header-section-number">11.6</span> 採点基準（各分析3点 × 5 ＝ 15点）</h2>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>採点基準（総合演習3）
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 80%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">観点</th>
+<th style="text-align: left;">1点の条件</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">表・グラフ</td>
+<td style="text-align: left;">問いに合った表やグラフになっている（平均の比較、クロス集計、散布図など）。日数の違うグループを合計で比べたものは0点</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">結果</td>
+<td style="text-align: left;">2つの変数の関係を、表やグラフの数字（平均・割合・相関係数など）と日数を使って正しく書いている。数字や日数がないもの、合計で比べた表から読み取ったものは0点</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">考察</td>
+<td style="text-align: left;">予想との比較、第3の要因、このデータから言えないこと、のいずれかについて考えている</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>分析1〜3も、同じ基準で採点します。</li>
+<li>分析4・5が、分析1〜3と同じ分析の場合は、0点です。</li>
+</ul>
+</div>
+</div>
+<!-- 教員メモ（要確認）：「食堂への提案」は採点に入れていない。日数なし＝その分析の結果0点。 -->
+</section>
+<section id="課題_11に取り組もう" class="level2" data-number="11.7">
+<h2 data-number="11.7" class="anchored" data-anchor-id="課題_11に取り組もう"><span class="header-section-number">11.7</span> 課題_11に取り組もう</h2>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>課題_11の進め方
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>課題_11_氏名.xlsx</strong> で、集計やグラフを作ります。</li>
+<li><strong>課題_11_レポート.docx</strong> に、5つの分析と食堂への提案を書き、ファイル名を <strong>課題_11_氏名.docx</strong> に変えて保存します。</li>
+<li><span class="marker">WordのレポートとExcelの分析ファイルの2つ</span>を、Blackboardに提出します。</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="振り返り" class="level2" data-number="11.8">
+<h2 data-number="11.8" class="anchored" data-anchor-id="振り返り"><span class="header-section-number">11.8</span> 振り返り</h2>
+<div class="my-note callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>今日のまとめ
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>1行が「人」でなく「日」のデータでも、考え方は同じ。平均には、必ず日数を添える。</li>
+<li>全体で比べるだけでは、効果を大きく見積もることがある。時期など、条件をそろえて比べる。</li>
+<li>同じできごとでも、何で測るか（客数か、支払額か）で、見え方が変わる。</li>
+</ul>
+</div>
+</div>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+<div id="ref-takudai2024shokuiku" class="csl-entry" role="listitem">
+拓殖大学. 2024. <span>“食育キャンペーン（食堂、購買会等食事メニュー５割引）のご案内.”</span>
+</div>
+<div id="ref-takudai2025bukka" class="csl-entry" role="listitem">
+———. 2025. <span>“本学学生対象「物価高に対する食の支援事業」.”</span>
+</div>
+</div>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
