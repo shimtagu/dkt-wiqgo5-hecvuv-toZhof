@@ -73,6 +73,35 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 <meta name="robots" content="noindex, nofollow">
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -205,8 +234,30 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#比べる基準をそろえる" id="toc-比べる基準をそろえる" class="nav-link active" data-scroll-target="#比べる基準をそろえる"><span class="header-section-number">12.1</span> 比べる基準をそろえる</a>
+  <ul class="collapse">
+  <li><a href="#合計で比べると何が起きるか" id="toc-合計で比べると何が起きるか" class="nav-link" data-scroll-target="#合計で比べると何が起きるか"><span class="header-section-number">12.1.1</span> 合計で比べると、何が起きるか</a></li>
+  <li><a href="#いろいろな基準" id="toc-いろいろな基準" class="nav-link" data-scroll-target="#いろいろな基準"><span class="header-section-number">12.1.2</span> いろいろな「基準」</a></li>
+  <li><a href="#増加率減った数と減った割合" id="toc-増加率減った数と減った割合" class="nav-link" data-scroll-target="#増加率減った数と減った割合"><span class="header-section-number">12.1.3</span> 増加率：減った「数」と減った「割合」</a></li>
+  <li><a href="#指数基準の年を100にする" id="toc-指数基準の年を100にする" class="nav-link" data-scroll-target="#指数基準の年を100にする"><span class="header-section-number">12.1.4</span> 指数：基準の年を100にする</a></li>
+  </ul></li>
+  <li><a href="#ssdseのデータ" id="toc-ssdseのデータ" class="nav-link" data-scroll-target="#ssdseのデータ"><span class="header-section-number">12.2</span> SSDSEのデータ</a></li>
+  <li><a href="#総合演習4ssdseで分析する" id="toc-総合演習4ssdseで分析する" class="nav-link" data-scroll-target="#総合演習4ssdseで分析する"><span class="header-section-number">12.3</span> 総合演習4：SSDSEで分析する</a>
+  <ul class="collapse">
+  <li><a href="#進め方" id="toc-進め方" class="nav-link" data-scroll-target="#進め方"><span class="header-section-number">12.3.1</span> 進め方</a></li>
+  <li><a href="#テーマの例" id="toc-テーマの例" class="nav-link" data-scroll-target="#テーマの例"><span class="header-section-number">12.3.2</span> テーマの例</a></li>
+  <li><a href="#結果は基準と数字で書く" id="toc-結果は基準と数字で書く" class="nav-link" data-scroll-target="#結果は基準と数字で書く"><span class="header-section-number">12.3.3</span> 結果は「基準」と「数字」で書く</a></li>
+  <li><a href="#採点基準各分析3点-5-15点" id="toc-採点基準各分析3点-5-15点" class="nav-link" data-scroll-target="#採点基準各分析3点-5-15点"><span class="header-section-number">12.3.4</span> 採点基準（各分析3点 × 5 ＝ 15点）</a></li>
+  </ul></li>
+  <li><a href="#課題_12に取り組もう" id="toc-課題_12に取り組もう" class="nav-link" data-scroll-target="#課題_12に取り組もう"><span class="header-section-number">12.4</span> 課題_12に取り組もう</a></li>
+  <li><a href="#振り返り" id="toc-振り返り" class="nav-link" data-scroll-target="#振り返り"><span class="header-section-number">12.5</span> 振り返り</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -230,8 +281,504 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<p>公的統計で、地域を比べる</p>
+<div style="margin-top: 2.0em;">
+
+</div>
+<div class="my-note callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>今日のお題
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>公的統計のデータから問いを立て、<span class="marker">基準をそろえて</span>地域を比べよう。</strong></p>
+</div>
+</div>
+<!--
+教員用：今日の流れ（105分）
+| 時間 | 内容 |
+|:---:|:---|
+| 25分 | 講義：比べる基準をそろえる（合計と人口あたり、増加率、指数）。練習で人口あたりを1回計算 |
+| 15分 | 解説：SSDSEのデータ（6つのシート、項目一覧、注意点、出典の書き方） |
+| 60分 | 演習：最初の15分で問いと使うシートを決める → 分析（残りは宿題） |
+|  5分 | 振り返り |
+-->
+<div style="margin-top: 2.0em;">
+
+</div>
+<p>国や自治体は、人口、仕事、くらし、教育、医療など、さまざまな<span class="marker">公的統計</span>を無料で公開しています。今日は、公的統計を分析しやすい形にまとめた <strong>SSDSE（教育用標準データセット）</strong><span class="citation" data-cites="nstac2026ssdse">(<a href="references.html#ref-nstac2026ssdse" role="doc-biblioref"><strong>nstac2026ssdse?</strong></a>)</span>を使って、都道府県などの地域を比べます。</p>
+<p>その前に、地域を比べるときに欠かせない「比べる基準をそろえる」方法を学びます。</p>
+<section id="比べる基準をそろえる" class="level2" data-number="12.1">
+<h2 data-number="12.1" class="anchored" data-anchor-id="比べる基準をそろえる"><span class="header-section-number">12.1</span> 比べる基準をそろえる</h2>
+<p>Blackboardから <strong>課題_12_データ.xlsx</strong> をダウンロードし、<strong>課題_12_氏名.xlsx</strong> という名前で保存します。</p>
+<section id="合計で比べると何が起きるか" class="level3" data-number="12.1.1">
+<h3 data-number="12.1.1" class="anchored" data-anchor-id="合計で比べると何が起きるか"><span class="header-section-number">12.1.1</span> 合計で比べると、何が起きるか</h3>
+<p>都道府県別の一般病院数（2023年）の上位5つを、「合計」と「人口10万人あたり」で比べてみます。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 44%">
+<col style="width: 44%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">順位</th>
+<th style="text-align: left;">合計</th>
+<th style="text-align: left;">人口10万人あたり</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">東京都　588</td>
+<td style="text-align: left;">高知県　16.3</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">北海道　464</td>
+<td style="text-align: left;">徳島県　13.1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">大阪府　463</td>
+<td style="text-align: left;">鹿児島県　12.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">福岡県　390</td>
+<td style="text-align: left;">大分県　11.6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: left;">兵庫県　312</td>
+<td style="text-align: left;">宮崎県　10.8</td>
+</tr>
+</tbody>
+</table>
+<p>合計では東京都が1位ですが、人口10万人あたりにすると、東京都は4.1で<span class="marker">47都道府県中41位</span>です。合計で多いのは「病院が多い県だから」ではなく、<span class="marker">人が多いから</span>かもしれません。人口の違う地域を比べるときは、人口あたりにそろえます。</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>人口あたりの計算
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math display">\[
+\text{人口10万人あたり} = \frac{\text{件数}}{\text{人口}} \times 100{,}000
+\]</span></p>
+<ul>
+<li>件数が少ないものは「人口10万人あたり」、多いものは「人口1人あたり」「人口千人あたり」など、読みやすい単位を選びます。</li>
+<li>結果には、<span class="marker">単位</span>（「人口10万人あたり」など）を必ず書きます。</li>
+</ul>
+</div>
+</div>
+<div class="mondai callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>演習
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>課題_12_データ.xlsx のシート「練習」で、人口10万人あたりの一般病院数を計算し、合計で並べたときと上位5つが入れ替わることを確かめましょう。</p>
+</div>
+</div>
+</section>
+<section id="いろいろな基準" class="level3" data-number="12.1.2">
+<h3 data-number="12.1.2" class="anchored" data-anchor-id="いろいろな基準"><span class="header-section-number">12.1.2</span> いろいろな「基準」</h3>
+<p>人口あたり以外にも、目的に合わせて基準を選びます。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 40%">
+<col style="width: 45%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">基準</th>
+<th style="text-align: left;">計算</th>
+<th style="text-align: left;">例</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">人口あたり</td>
+<td style="text-align: left;">件数 ÷ 人口</td>
+<td style="text-align: left;">人口10万人あたりの病院数</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">面積あたり</td>
+<td style="text-align: left;">件数 ÷ 面積</td>
+<td style="text-align: left;">1km²あたりの人口（人口密度）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">割合</td>
+<td style="text-align: left;">部分 ÷ 全体</td>
+<td style="text-align: left;">人口に占める65歳以上の割合</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">増加率</td>
+<td style="text-align: left;">（新しい値 − 古い値）÷ 古い値</td>
+<td style="text-align: left;">2013年から2023年の人口増加率</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">指数</td>
+<td style="text-align: left;">その年の値 ÷ 基準年の値 × 100</td>
+<td style="text-align: left;">2013年＝100としたときの宿泊者数</td>
+</tr>
+</tbody>
+</table>
+<p>合計特殊出生率や1人当たり県民所得のように、<span class="marker">はじめから率や「あたり」になっている</span>データは、そのまま比べられます。</p>
+</section>
+<section id="増加率減った数と減った割合" class="level3" data-number="12.1.3">
+<h3 data-number="12.1.3" class="anchored" data-anchor-id="増加率減った数と減った割合"><span class="header-section-number">12.1.3</span> 増加率：減った「数」と減った「割合」</h3>
+<p>2013年から2023年の10年間で、人口が増えたのは7都県（埼玉・千葉・東京・神奈川・愛知・福岡・沖縄）だけでした。人口が減った都道府県を、減った数と減った割合で比べてみます。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 24%">
+<col style="width: 38%">
+<col style="width: 38%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">減った数が最も多い</th>
+<th style="text-align: left;">減った割合が最も大きい</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">都道府県</td>
+<td style="text-align: left;">北海道</td>
+<td style="text-align: left;">秋田県</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">人口（2013年 → 2023年）</td>
+<td style="text-align: left;">543.8万人 → 509.2万人</td>
+<td style="text-align: left;">105.0万人 → 91.4万人</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">増減数</td>
+<td style="text-align: left;">−34.6万人</td>
+<td style="text-align: left;">−13.6万人</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">増加率</td>
+<td style="text-align: left;">−6.4％（47都道府県中20番目に大きい減少）</td>
+<td style="text-align: left;">−13.0％</td>
+</tr>
+</tbody>
+</table>
+<p>人口の多い北海道は、減った数は最も多いですが、割合では秋田県のほうがずっと大きく減っています。<span class="marker">もとの大きさが違う</span>ときは、増加率で比べます。</p>
+</section>
+<section id="指数基準の年を100にする" class="level3" data-number="12.1.4">
+<h3 data-number="12.1.4" class="anchored" data-anchor-id="指数基準の年を100にする"><span class="header-section-number">12.1.4</span> 指数：基準の年を100にする</h3>
+<p>ある年を100として、ほかの年の値を表したものを指数といいます。外国人延べ宿泊者数を、2013年＝100の指数にしてみます。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 16%">
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 18%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">2013年の人数</th>
+<th style="text-align: right;">2016年</th>
+<th style="text-align: right;">2019年</th>
+<th style="text-align: right;">2021年</th>
+<th style="text-align: right;">2023年</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">東京都</td>
+<td style="text-align: right;">945万人</td>
+<td style="text-align: right;">174<br>（1,646万人）</td>
+<td style="text-align: right;">296<br>（2,796万人）</td>
+<td style="text-align: right;">14<br>（129万人）</td>
+<td style="text-align: right;">364<br>（3,438万人）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">京都府</td>
+<td style="text-align: right;">236万人</td>
+<td style="text-align: right;">176<br>（415万人）</td>
+<td style="text-align: right;">379<br>（895万人）</td>
+<td style="text-align: right;">3<br>（7.8万人）</td>
+<td style="text-align: right;">421<br>（995万人）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">沖縄県</td>
+<td style="text-align: right;">143万人</td>
+<td style="text-align: right;">247<br>（352万人）</td>
+<td style="text-align: right;">380<br>（542万人）</td>
+<td style="text-align: right;">12<br>（17万人）</td>
+<td style="text-align: right;">178<br>（254万人）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">香川県</td>
+<td style="text-align: right;">8.1万人</td>
+<td style="text-align: right;">313<br>（25万人）</td>
+<td style="text-align: right;">666<br>（54万人）</td>
+<td style="text-align: right;">10<br>（0.8万人）</td>
+<td style="text-align: right;">436<br>（35万人）</td>
+</tr>
+</tbody>
+</table>
+<p>人数では東京都と香川県は100倍以上違い、同じグラフにすると香川県の変化は見えません。指数にすると、<span class="marker">変化のしかた</span>を並べて比べられます。2019年までに香川県は6.7倍に増え、2021年は感染症の影響でどこも大きく減り、2023年には、4つのうち沖縄県だけ回復が遅れていることが分かります。</p>
+<!-- 教員メモ：数字は課題_12_データ.xlsx（SSDSE-E-2026、SSDSE-B-2026）から計算。外国人延べ宿泊者数は宿泊旅行統計調査。 -->
+</section>
+</section>
+<section id="ssdseのデータ" class="level2" data-number="12.2">
+<h2 data-number="12.2" class="anchored" data-anchor-id="ssdseのデータ"><span class="header-section-number">12.2</span> SSDSEのデータ</h2>
+<p><strong>SSDSE</strong>は、独立行政法人統計センターが、データ分析の学習用に、主な公的統計の地域別データを表にまとめたものです。課題_12_データ.xlsx には、SSDSEの6つのデータを、<span class="marker">見出しを1行にし、全国の行を除いて</span>入れてあります。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 30%">
+<col style="width: 56%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">シート</th>
+<th style="text-align: left;">1行は</th>
+<th style="text-align: left;">主な内容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">都道府県</td>
+<td style="text-align: left;">1つの都道府県</td>
+<td style="text-align: left;">人口、出生・婚姻、県民所得、事業所、学校、病院、図書館、宿泊者、住宅、ごみ、家計など93項目</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">推移</td>
+<td style="text-align: left;">1つの都道府県の1年分（2012〜2023年）</td>
+<td style="text-align: left;">人口、出生、転入・転出、気温、学校、求人、宿泊者、家計など。<span class="marker">増加率・指数</span>に使える</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">家計消費</td>
+<td style="text-align: left;">1つの都道府県庁所在市</td>
+<td style="text-align: left;">米、パン、肉、魚、お菓子、外食など、1世帯が1年間に使った金額（二人以上の世帯）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">社会生活</td>
+<td style="text-align: left;">1つの都道府県の男女別（総数・男・女）</td>
+<td style="text-align: left;">スポーツ、趣味、旅行などをした人の割合、睡眠・仕事などの時間、起床・就寝時刻</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">市区町村</td>
+<td style="text-align: left;">1つの市区町村</td>
+<td style="text-align: left;">人口、世帯、事業所、学校、病院、財政など</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">気候</td>
+<td style="text-align: left;">1つの都道府県庁所在市の1か月分</td>
+<td style="text-align: left;">気温、降水量、雪、日照時間などの平年値（1991〜2020年）</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-caution callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>データを見るときの注意
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>年度と単位</strong>：項目によって、調べた年度や単位が違います。シート「項目一覧」で確かめましょう。</li>
+<li><strong>推移</strong>：1つの都道府県が12行（12年分）あります。比べる年をそろえます。</li>
+<li><strong>社会生活</strong>：1つの都道府県が3行（総数・男・女）あります。男女で分けないときは、フィルタで「総数」の行だけを使います。</li>
+<li><strong>気候</strong>：各市の最後の行（月が「年」）は1年間の値です。月ごとに比べるときは除きます。</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>出典の書き方
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>レポートの表やグラフには、必ず出典を書きます。</p>
+<p><strong>例：</strong> 出典：独立行政法人統計センター「SSDSE-E-2026」（都道府県）、https://www.nstac.go.jp/use/literacy/ssdse/</p>
+</div>
+</div>
+<!-- 教員メモ：SSDSEの解説PDF（kaisetsu-A〜F）も一緒に配布する（統計センターからの依頼）。元の統計の名前は解説PDFの別表にある。 -->
+</section>
+<section id="総合演習4ssdseで分析する" class="level2" data-number="12.3">
+<h2 data-number="12.3" class="anchored" data-anchor-id="総合演習4ssdseで分析する"><span class="header-section-number">12.3</span> 総合演習4：SSDSEで分析する</h2>
+<section id="進め方" class="level3" data-number="12.3.1">
+<h3 data-number="12.3.1" class="anchored" data-anchor-id="進め方"><span class="header-section-number">12.3.1</span> 進め方</h3>
+<ol type="1">
+<li><strong>問いを決める（15分）</strong>：シート「項目一覧」を眺めて、知りたいことを1つ決めます。レポートの「テーマ」に書きます。</li>
+<li><strong>分析する</strong>：Excelで基準をそろえて集計し、表やグラフを作ります。分析は、1つのシートだけでも、いくつかのシートを組み合わせてもかまいません。</li>
+<li><strong>レポートにまとめる</strong>：5つの分析を、課題_12_レポート.docx に書きます。授業で終わらなかった分は、宿題です。</li>
+</ol>
+</section>
+<section id="テーマの例" class="level3" data-number="12.3.2">
+<h3 data-number="12.3.2" class="anchored" data-anchor-id="テーマの例"><span class="header-section-number">12.3.2</span> テーマの例</h3>
+<ul>
+<li><strong>都道府県</strong>：大学生が多い都道府県は、1人当たり県民所得も高いか。図書館が多い県は、どこか（人口あたり）。</li>
+<li><strong>推移</strong>：人口が大きく減った県では、出生数や転出者数はどう変わってきたか（増加率・指数）。</li>
+<li><strong>家計消費</strong>：パンにお金を使う市と、米にお金を使う市は違うか。寒い地域ほど、何にお金を使うか（気候と組み合わせる）。</li>
+<li><strong>社会生活</strong>：スポーツをする人の割合は、男女でどれくらい違うか。都道府県で違うか。</li>
+<li><strong>市区町村</strong>：自分の住んでいる市区町村は、同じ都道府県のほかの市区町村と比べてどうか。</li>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>2つのシートを組み合わせるとき
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>たとえば「家計消費」と「気候」を組み合わせるときは、同じ市の行どうしを並べます。都道府県名で並べ替えてから、必要な列をコピーして、1つのシートにまとめると分かりやすくなります。</p>
+</div>
+</div>
+</section>
+<section id="結果は基準と数字で書く" class="level3" data-number="12.3.3">
+<h3 data-number="12.3.3" class="anchored" data-anchor-id="結果は基準と数字で書く"><span class="header-section-number">12.3.3</span> 結果は「基準」と「数字」で書く</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 75%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">例</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">✕ 数字がない</td>
+<td style="text-align: left;">東京都は病院が多い。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">✕ 合計で比べた</td>
+<td style="text-align: left;">一般病院数は、東京都が588施設で最も多い。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">✕ 単位がない</td>
+<td style="text-align: left;">一般病院数は、高知県が16.3で最も多い。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">○</td>
+<td style="text-align: left;">人口10万人あたりの一般病院数は、高知県が16.3施設で最も多く、東京都は4.1施設で47都道府県中41位だった。</td>
+</tr>
+</tbody>
+</table>
+<p>散布図で2つの項目の関係を見るときは、相関係数と、<span class="marker">何都道府県（何市）分のデータか</span>を添えます（例：r＝0.52、47都道府県）。</p>
+</section>
+<section id="採点基準各分析3点-5-15点" class="level3" data-number="12.3.4">
+<h3 data-number="12.3.4" class="anchored" data-anchor-id="採点基準各分析3点-5-15点"><span class="header-section-number">12.3.4</span> 採点基準（各分析3点 × 5 ＝ 15点）</h3>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>採点基準（総合演習4）
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 80%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">観点</th>
+<th style="text-align: left;">1点の条件</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">表・グラフ</td>
+<td style="text-align: left;">問いに合った表やグラフになっている。人口などの大きさが違う地域を、<span class="marker">合計のまま比べたものは0点</span>（人口あたり・割合・増加率などで基準をそろえる）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">結果</td>
+<td style="text-align: left;">表やグラフの数字を、単位（「人口10万人あたり」など）とともに正しく書いている。数字がないもの、合計で比べた表から読み取ったものは0点</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">考察</td>
+<td style="text-align: left;">予想との比較、第3の要因、このデータから言えないこと、のいずれかについて考えている</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>表やグラフの下に、<span class="marker">出典</span>を書きます（採点には含めませんが、必ず書きましょう）。</li>
+</ul>
+</div>
+</div>
+<!-- 教員メモ：出典なしは減点しない（2026-12-20決定）。「まとめ」は採点に入れない（案）。 -->
+</section>
+</section>
+<section id="課題_12に取り組もう" class="level2" data-number="12.4">
+<h2 data-number="12.4" class="anchored" data-anchor-id="課題_12に取り組もう"><span class="header-section-number">12.4</span> 課題_12に取り組もう</h2>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>課題_12の進め方
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>課題_12_氏名.xlsx</strong> で、集計やグラフを作ります。</li>
+<li><strong>課題_12_レポート.docx</strong> に、テーマ・5つの分析・まとめを書き、ファイル名を <strong>課題_12_氏名.docx</strong> に変えて保存します。</li>
+<li><span class="marker">WordのレポートとExcelの分析ファイルの2つ</span>を、Blackboardに提出します。</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="振り返り" class="level2" data-number="12.5">
+<h2 data-number="12.5" class="anchored" data-anchor-id="振り返り"><span class="header-section-number">12.5</span> 振り返り</h2>
+<div class="my-note callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>今日のまとめ
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>大きさの違う地域は、合計ではなく、人口あたり・割合・増加率などで<span class="marker">基準をそろえて</span>比べる。</li>
+<li>もとの大きさが違うものの変化は、増加率や指数で比べる。</li>
+<li>公的統計は、誰でも無料で使える。使ったデータには、必ず出典を書く。</li>
+</ul>
+</div>
+</div>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
